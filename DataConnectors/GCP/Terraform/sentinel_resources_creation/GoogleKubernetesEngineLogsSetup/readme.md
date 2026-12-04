@@ -4,13 +4,18 @@ For ingesting data into Microsoft Sentinel , We need few of the resources create
 
 ### List of Resources required 
 
+Follow the GCP authentication steps (script or manual setup) under [Ingest Google Cloud Platform log data into Microsoft Sentinel | Microsoft Learn](https://learn.microsoft.com/en-us/azure/sentinel/connect-google-cloud-platform?tabs=terraform%2Cterraformgke%2Cauditlogs#set-up-gcp-authentication).
+
 * Topic
 * Subscription for the topic,
 * Workload identity pool
 * Workload identity provider
 * Service account with permissions to get and consume from subscription.
 
-### Configurations steps
+> [!WARNING]
+> Use a dedicated Pub/Sub subscription for each connector. We recommend the Terraform scripts linked from each data connector page. Before applying a script, compare the `name` value in its `google_pubsub_subscription` block with your existing GCP subscriptions and Sentinel connector settings. If another data connector uses that subscription, choose an unused name for the new one.
+
+### Configuration steps via Terraform Script
 1. Select the project from where the Google Kubernetes Engine logs has to be collected
 2. Open the cloud shell , by clicking activate cloud shell button on the top right
 
@@ -33,4 +38,8 @@ For ingesting data into Microsoft Sentinel , We need few of the resources create
     _terraform apply_
    
 12. When asked if you want to create the resources listed, type yes
-13. When the output from the script is displayed, save the resources parameters for later use.  
+13. When the output from the script is displayed, save the resources parameters for later use.
+
+### Configurations steps via Manual Setup
+
+Use the [GCP Audit Logs setup guide](https://learn.microsoft.com/en-us/azure/sentinel/connect-google-cloud-platform?tabs=manual%2Cterraformgke%2Cauditlogs#gcp-audit-logs-setup) as a reference and adapt the steps to your connector.
